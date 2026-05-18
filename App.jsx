@@ -92,10 +92,15 @@ const loadJob = (job) => { setJobName(job.jobName); setCustomer(job.customer); s
 
 const deleteJob = (id) => { setSavedJobs(savedJobs.filter((job) => job.id !== id)); };
 
-const duplicateJob = (job) => { const duplicated = { ...job, id: Date.now(), jobName: ${job.jobName} Copy, date: new Date().toLocaleString(), };
+const duplicateJob = (job) => {
+  const duplicated = {
+    ...job,
+    id: Date.now(),
+    jobName: `${job.jobName} Copy`,
+    date: new Date().toLocaleString(),
+  };
 
-setSavedJobs([duplicated, ...savedJobs]);
-
+  setSavedJobs([duplicated, ...savedJobs]);
 };
 
 const exportCSV = () => { const headers = [ 'Job Name', 'Customer', 'Door Height', 'Door Width', 'Stile Width', 'Rail Width', 'Stile Length', 'Rail Length', 'Panel Width', 'Panel Height', 'Notes', 'Date' ];
